@@ -1,0 +1,15 @@
+#!/bin/zsh
+
+# Define the base directories
+BASE_DIR_FULL="/home/mabarroca/lithium_surface_reactions/SQD_files/full/SQD_runs"
+BASE_DIR_REAC="/home/mabarroca/lithium_surface_reactions/SQD_files/reac/SQD_runs"
+
+# Define the list of job identifiers
+JOB_IDS=( "30o")
+
+# Submit jobs for both directories in parallel without waiting or listening to output
+for job_id in "${JOB_IDS[@]}"; do
+    ray job submit --working-dir "$BASE_DIR_FULL/$job_id" -- python "$BASE_DIR_FULL/$job_id/gef_dice_sqd.py" > /dev/null 2>&1 &
+    #ray job submit --working-dir "$BASE_DIR_REAC/$job_id" -- python "$BASE_DIR_REAC/$job_id/SQD_coeff.py" > /dev/null 2>&1 &
+done
+

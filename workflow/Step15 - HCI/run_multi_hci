@@ -1,0 +1,15 @@
+#!/bin/zsh
+
+# Define the base directories
+BASE_DIR_FULL="/home/mabarroca/lithium_surface_reactions/SQD_files/full/HCI_runs"
+BASE_DIR_REAC="/home/mabarroca/lithium_surface_reactions/SQD_files/reac/HCI_runs"
+
+# Define the list of job identifiers
+JOB_IDS=("2o" "4o" "6o" "8o" "10o" "12o" "14o" "16o" "18o" "20o" "23o" "25o" "30o")
+
+# Submit jobs for both directories in parallel without waiting or listening to output
+for job_id in "${JOB_IDS[@]}"; do
+    ray job submit --working-dir "$BASE_DIR_FULL/$job_id" -- python "$BASE_DIR_FULL/$job_id/DICE_run_ext_7_doubles.py" > /dev/null 2>&1 &
+    #ray job submit --working-dir "$BASE_DIR_REAC/$job_id" -- python "$BASE_DIR_REAC/$job_id/DICE_run_ext.py" > /dev/null 2>&1 &
+done
+
